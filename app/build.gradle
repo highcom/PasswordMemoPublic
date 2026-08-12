@@ -13,7 +13,7 @@ android {
     compileSdk 35
     defaultConfig {
         applicationId "com.highcom.passwordmemo"
-        minSdk 21
+        minSdk 23
         targetSdk 35
         versionCode 58
         versionName "5.5.0"
@@ -105,7 +105,7 @@ dependencies {
     implementation "com.google.dagger:hilt-android:$hilt_version"
     ksp "com.google.dagger:hilt-android-compiler:$hilt_version"
     implementation "androidx.hilt:hilt-navigation-fragment:1.2.0"
-    implementation 'com.android.billingclient:billing:7.1.1'
+    implementation 'com.android.billingclient:billing:9.1.0'
 
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'

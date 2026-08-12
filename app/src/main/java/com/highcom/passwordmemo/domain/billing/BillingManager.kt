@@ -71,9 +71,14 @@ class BillingManager(
      * BillingClientのセットアップ
      */
     private fun setupBillingClient() {
+        val pendingPurchasesParams = PendingPurchasesParams.newBuilder()
+            .enableOneTimeProducts()
+            .build()
+
         billingClient = BillingClient.newBuilder(context)
             .setListener(this)
-            .enablePendingPurchases()
+            .enablePendingPurchases(pendingPurchasesParams)
+            .enableAutoServiceReconnection()
             .build()
 
         startConnection()
@@ -117,8 +122,7 @@ class BillingManager(
     override fun onBillingServiceDisconnected() {
         Log.d(TAG, "Billing service disconnected")
         isBillingClientReady = false
-        // 再接続を試行
-        startConnection()
+        // enableAutoServiceReconnection() が有効なため、手動の再接続試行は不要です。
     }
 
     /**
@@ -198,9 +202,9 @@ class BillingManager(
             .setProductList(productList)
             .build()
 
-        billingClient.queryProductDetailsAsync(params) { billingResult, productDetailsList ->
+        billingClient.queryProductDetailsAsync(params) { billingResult, productDetailsResult ->
             if (billingResult.responseCode == BillingResponseCode.OK) {
-                val productDetails = productDetailsList?.firstOrNull()
+                val productDetails = productDetailsResult.productDetailsList?.firstOrNull()
                 productDetails?.let {
                     val productDetailsParamsBuilder = BillingFlowParams.ProductDetailsParams.newBuilder()
                         .setProductDetails(it)
