@@ -15,8 +15,8 @@ android {
         applicationId "com.highcom.passwordmemo"
         minSdk 23
         targetSdk 37
-        versionCode 58
-        versionName "5.5.0"
+        versionCode 59
+        versionName "5.5.1"
 
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
