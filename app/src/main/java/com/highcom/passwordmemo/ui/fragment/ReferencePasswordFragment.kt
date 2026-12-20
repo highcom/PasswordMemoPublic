@@ -27,6 +27,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import com.highcom.passwordmemo.ui.util.navigateSafe
 import com.google.android.material.snackbar.Snackbar
 import com.highcom.passwordmemo.PasswordMemoDrawerActivity
 import com.highcom.passwordmemo.R
@@ -108,7 +109,7 @@ class ReferencePasswordFragment : Fragment() {
         if (activity is PasswordMemoDrawerActivity) {
             activity.drawerMenuDisabled()
             activity.toggle.setToolbarNavigationClickListener {
-                findNavController().navigate(ReferencePasswordFragmentDirections.actionReferencePasswordFragmentToPasswordListFragment())
+                findNavController().navigateSafe(ReferencePasswordFragmentDirections.actionReferencePasswordFragmentToPasswordListFragment())
             }
         }
 
@@ -223,17 +224,17 @@ class ReferencePasswordFragment : Fragment() {
                 editData.id = 0
                 editData.title += " " + getString(R.string.copy_title)
                 LimitCheckUtil.checkAndNavigate(this, billingViewModel) {
-                    findNavController().navigate(ReferencePasswordFragmentDirections.actionReferencePasswordFragmentToInputPasswordFragment(editData = editData))
+                    findNavController().navigateSafe(ReferencePasswordFragmentDirections.actionReferencePasswordFragmentToInputPasswordFragment(editData = editData))
                 }
             }
             // 編集
             R.id.action_edit -> {
                 // 入力画面に遷移
                 passwordEditData.edit = true
-                findNavController().navigate(ReferencePasswordFragmentDirections.actionReferencePasswordFragmentToInputPasswordFragment(editData = passwordEditData))
+                findNavController().navigateSafe(ReferencePasswordFragmentDirections.actionReferencePasswordFragmentToInputPasswordFragment(editData = passwordEditData))
             }
 
-            else -> findNavController().navigate(ReferencePasswordFragmentDirections.actionReferencePasswordFragmentToPasswordListFragment())
+            else -> findNavController().navigateSafe(ReferencePasswordFragmentDirections.actionReferencePasswordFragmentToPasswordListFragment())
         }
         return super.onOptionsItemSelected(item)
     }

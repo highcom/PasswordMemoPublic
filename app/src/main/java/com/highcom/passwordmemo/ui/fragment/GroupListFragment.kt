@@ -23,6 +23,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import com.highcom.passwordmemo.ui.util.navigateSafe
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ItemDecoration
@@ -116,7 +117,7 @@ class GroupListFragment : Fragment(), GroupListAdapter.GroupAdapterListener {
             activity.drawerMenuDisabled()
             activity.toggle.setToolbarNavigationClickListener {
                 recyclerView!!.adapter = adapter
-                findNavController().navigate(GroupListFragmentDirections.actionGroupListFragmentToPasswordListFragment())
+                findNavController().navigateSafe(GroupListFragmentDirections.actionGroupListFragmentToPasswordListFragment())
             }
         }
 
@@ -313,7 +314,7 @@ class GroupListFragment : Fragment(), GroupListAdapter.GroupAdapterListener {
             }
         } else {
             loginDataManager.setSelectGroup(groupId!!)
-            findNavController().navigate(GroupListFragmentDirections.actionGroupListFragmentToPasswordListFragment())
+            findNavController().navigateSafe(GroupListFragmentDirections.actionGroupListFragmentToPasswordListFragment())
         }
     }
 

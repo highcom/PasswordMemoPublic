@@ -21,6 +21,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import com.highcom.passwordmemo.ui.util.navigateSafe
 import com.highcom.passwordmemo.PasswordMemoDrawerActivity
 import com.highcom.passwordmemo.R
 import com.highcom.passwordmemo.data.PasswordEntity
@@ -112,7 +113,7 @@ class InputPasswordFragment : Fragment(), GeneratePasswordDialogFragment.Generat
         if (activity is PasswordMemoDrawerActivity) {
             activity.drawerMenuDisabled()
             activity.toggle.setToolbarNavigationClickListener {
-                findNavController().navigate(InputPasswordFragmentDirections.actionInputPasswordFragmentToPasswordListFragment())
+                findNavController().navigateSafe(InputPasswordFragmentDirections.actionInputPasswordFragmentToPasswordListFragment())
             }
         }
 
@@ -226,7 +227,7 @@ class InputPasswordFragment : Fragment(), GeneratePasswordDialogFragment.Generat
                     passwordListViewModel.insert(passwordEntity)
                 }
                 // 詳細画面を終了
-                findNavController().navigate(InputPasswordFragmentDirections.actionInputPasswordFragmentToPasswordListFragment())
+                findNavController().navigateSafe(InputPasswordFragmentDirections.actionInputPasswordFragmentToPasswordListFragment())
             }
         }
         return super.onOptionsItemSelected(item)

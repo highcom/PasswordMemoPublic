@@ -53,6 +53,7 @@ import java.util.Date
 import java.util.Locale
 import javax.inject.Inject
 import com.highcom.passwordmemo.ui.util.LimitCheckUtil
+import com.highcom.passwordmemo.ui.util.navigateSafe
 
 /**
  * パスワード一覧画面フラグメント
@@ -137,7 +138,7 @@ class PasswordListFragment : Fragment(), PasswordListAdapter.AdapterListener {
             activity.logoutButton.setOnClickListener {
                 // 編集状態は解除する
                 adapter?.editEnable = false
-                findNavController().navigate(PasswordListFragmentDirections.actionPasswordListFragmentToLoginFragment())
+                findNavController().navigateSafe(PasswordListFragmentDirections.actionPasswordListFragmentToLoginFragment())
             }
         }
 
@@ -295,7 +296,7 @@ class PasswordListFragment : Fragment(), PasswordListAdapter.AdapterListener {
                                     memo = entity?.memo ?: "",
                                     color = entity?.color ?: 0
                                 )
-                                findNavController().navigate(PasswordListFragmentDirections.actionPasswordListFragmentToInputPasswordFragment(editData = passwordEditData))
+                                findNavController().navigateSafe(PasswordListFragmentDirections.actionPasswordListFragmentToInputPasswordFragment(editData = passwordEditData))
                             }
                         }
                     ))
@@ -320,7 +321,7 @@ class PasswordListFragment : Fragment(), PasswordListAdapter.AdapterListener {
                                 )
                                 // 上限チェックをして問題なければ遷移
                                 LimitCheckUtil.checkAndNavigate(this@PasswordListFragment, billingViewModel) {
-                                    findNavController().navigate(PasswordListFragmentDirections.actionPasswordListFragmentToInputPasswordFragment(editData = passwordEditData))
+                                    findNavController().navigateSafe(PasswordListFragmentDirections.actionPasswordListFragmentToInputPasswordFragment(editData = passwordEditData))
                                 }
                             }
                         }
@@ -337,7 +338,7 @@ class PasswordListFragment : Fragment(), PasswordListAdapter.AdapterListener {
             passwordEditData.groupId = loginDataManager.selectGroup
             // 新規作成時も上限チェックを行う
             LimitCheckUtil.checkAndNavigate(this@PasswordListFragment, billingViewModel) {
-                findNavController().navigate(PasswordListFragmentDirections.actionPasswordListFragmentToInputPasswordFragment(editData = passwordEditData))
+                findNavController().navigateSafe(PasswordListFragmentDirections.actionPasswordListFragmentToInputPasswordFragment(editData = passwordEditData))
             }
         }
     }
@@ -426,12 +427,12 @@ class PasswordListFragment : Fragment(), PasswordListAdapter.AdapterListener {
             // グループ選択
             R.id.select_group -> {
                 // グループ一覧画面へ遷移
-                findNavController().navigate(PasswordListFragmentDirections.actionPasswordListFragmentToGroupListFragment())
+                findNavController().navigateSafe(PasswordListFragmentDirections.actionPasswordListFragmentToGroupListFragment())
             }
             // 設定メニュー
             R.id.setting_menu -> {
                 // 設定画面へ遷移
-                findNavController().navigate(PasswordListFragmentDirections.actionPasswordListFragmentToSettingFragment())
+                findNavController().navigateSafe(PasswordListFragmentDirections.actionPasswordListFragmentToSettingFragment())
             }
 
             else -> {}
@@ -622,7 +623,7 @@ class PasswordListFragment : Fragment(), PasswordListAdapter.AdapterListener {
             color = passwordEntity.color
         )
         // 入力画面に遷移
-        findNavController().navigate(PasswordListFragmentDirections.actionPasswordListFragmentToReferencePasswordFragment(editData = passwordEditData))
+        findNavController().navigateSafe(PasswordListFragmentDirections.actionPasswordListFragmentToReferencePasswordFragment(editData = passwordEditData))
     }
 
     /**

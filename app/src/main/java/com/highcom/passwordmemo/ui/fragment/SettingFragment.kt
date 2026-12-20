@@ -25,6 +25,7 @@ import androidx.fragment.app.viewModels
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import com.highcom.passwordmemo.ui.util.navigateSafe
 import com.highcom.passwordmemo.PasswordMemoDrawerActivity
 import com.highcom.passwordmemo.R
 import com.highcom.passwordmemo.data.DatabaseManager
@@ -111,7 +112,7 @@ class SettingFragment : Fragment(), SelectColorUtil.SelectColorListener,
         if (activity is PasswordMemoDrawerActivity) {
             activity.drawerMenuDisabled()
             activity.toggle.setToolbarNavigationClickListener {
-                findNavController().navigate(SettingFragmentDirections.actionSettingFragmentToPasswordListFragment())
+                findNavController().navigateSafe(SettingFragmentDirections.actionSettingFragmentToPasswordListFragment())
             }
         }
 
@@ -270,7 +271,7 @@ class SettingFragment : Fragment(), SelectColorUtil.SelectColorListener,
 
         // ライセンスボタン処理
         binding.licenseButton.setOnClickListener {
-            findNavController().navigate(SettingFragmentDirections.actionSettingFragmentToLicenseFragment())
+            findNavController().navigateSafe(SettingFragmentDirections.actionSettingFragmentToLicenseFragment())
         }
 
         // プライバシーポリシーボタン処理
@@ -282,7 +283,7 @@ class SettingFragment : Fragment(), SelectColorUtil.SelectColorListener,
 
         // 有料会員プラン処理
         binding.membershipPlanButton.setOnClickListener {
-            findNavController().navigate(SettingFragmentDirections.actionSettingFragmentToMembershipPlanFragment())
+            findNavController().navigateSafe(SettingFragmentDirections.actionSettingFragmentToMembershipPlanFragment())
         }
 
         // テキストサイズを設定する

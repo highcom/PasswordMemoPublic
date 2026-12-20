@@ -30,6 +30,8 @@ object LimitCheckUtil {
         fragment.lifecycleScope.launch {
             // 全件リストではなく件数のみを問い合わせる（パフォーマンス向上）
             val count = withContext(Dispatchers.IO) { billingViewModel.getPasswordCount() }
+            if (!fragment.isAdded || fragment.context == null) return@launch
+
             // 定期購入が有効なら制限を無視
             if (billingViewModel.hasActiveSubscription() || count < LIMIT) {
                 proceed()
@@ -37,7 +39,7 @@ object LimitCheckUtil {
             }
 
             // 上限に達しているかつ未加入の場合はダイアログを表示
-            val ctx = fragment.requireContext()
+            val ctx = fragment.context ?: return@launch
             val dialog = AlertDialog.Builder(ctx)
                 .setTitle(R.string.registration_limit_title)
                 .setMessage(ctx.getString(R.string.registration_limit_message))
@@ -49,7 +51,7 @@ object LimitCheckUtil {
                         .setPopEnterAnim(R.anim.slide_in_right)
                         .setPopExitAnim(R.anim.slide_out_right)
                         .build()
-                    fragment.findNavController().navigate(R.id.membershipPlanFragment, null, navOptions)
+                    fragment.findNavController().navigateSafe(R.id.membershipPlanFragment, null, navOptions)
                 }
                 .setNegativeButton(R.string.close, null)
                 .create()

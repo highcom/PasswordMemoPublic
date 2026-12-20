@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
 import androidx.navigation.fragment.findNavController
+import com.highcom.passwordmemo.ui.util.navigateSafe
 import com.highcom.passwordmemo.PasswordMemoDrawerActivity
 import com.highcom.passwordmemo.databinding.FragmentLicenseBinding
 import com.highcom.passwordmemo.domain.DarkModeUtil
@@ -53,7 +54,7 @@ class LicenseFragment : Fragment() {
         if (activity is PasswordMemoDrawerActivity) {
             activity.drawerMenuDisabled()
             activity.toggle.setToolbarNavigationClickListener {
-                findNavController().navigate(LicenseFragmentDirections.actionLicenseFragmentToSettingFragment())
+                findNavController().navigateSafe(LicenseFragmentDirections.actionLicenseFragmentToSettingFragment())
             }
         }
 

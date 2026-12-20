@@ -20,6 +20,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import com.highcom.passwordmemo.ui.util.navigateSafe
 import com.highcom.passwordmemo.PasswordMemoDrawerActivity
 import com.highcom.passwordmemo.R
 import com.highcom.passwordmemo.ui.viewmodel.LoginViewModel
@@ -221,7 +222,7 @@ class LoginFragment : Fragment() {
                 InputMethodManager.HIDE_NOT_ALWAYS
             )
         }
-        findNavController().navigate(LoginFragmentDirections.actionLoginFragmentToPasswordListFragment(firstTime = loginViewModel.firstTime, isSkipStart = isSkipStart))
+        findNavController().navigateSafe(LoginFragmentDirections.actionLoginFragmentToPasswordListFragment(firstTime = loginViewModel.firstTime, isSkipStart = isSkipStart))
     }
 
     /**
