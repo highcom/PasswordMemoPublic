@@ -17,7 +17,7 @@
         android:layout_height="match_parent"
         tools:context=".ui.fragment.LoginFragment">
 
-        <androidx.core.widget.NestedScrollView
+        <com.highcom.passwordmemo.ui.customview.SafeNestedScrollView
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:fillViewport="true"
@@ -165,6 +165,6 @@
                     app:layout_constraintEnd_toEndOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
-        </androidx.core.widget.NestedScrollView>
+        </com.highcom.passwordmemo.ui.customview.SafeNestedScrollView>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
